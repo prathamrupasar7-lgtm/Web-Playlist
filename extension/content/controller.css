@@ -1,0 +1,4 @@
+/* Base reset for controller container - all visual styles are injected via JS */
+#web-playlist-controller {
+  all: initial;
+}

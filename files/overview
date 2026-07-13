@@ -1,0 +1,352 @@
+# Web Playlist – Product Overview & MVP Specification
+
+# Introduction
+
+**Web Playlist** is a local-first web application that helps users organize, manage, and consume web content through structured playlists rather than traditional bookmarks.
+
+Instead of simply saving links into folders, users can create **playlists** containing videos, articles, documentation, GitHub repositories, PDFs, and other web resources. The application guides users through these resources in a sequential manner, similar to how Spotify or Netflix guides users through media playlists.
+
+The goal is to transform scattered bookmarks into organized learning journeys and content playlists.
+
+The application should prioritize:
+
+* Simplicity
+* Speed
+* Offline support
+* Privacy
+* Zero-friction onboarding
+
+Users should be able to start using the application immediately without creating an account.
+
+---
+
+# Vision
+
+The vision is to build **"Spotify for the Web."**
+
+Instead of managing bookmarks, users manage curated learning paths and playlists consisting of content from anywhere on the internet.
+
+Examples:
+
+* Learn React
+* AI Course
+* Startup Resources
+* Design Inspiration
+* System Design Interview Preparation
+* Daily Reading Playlist
+
+The application acts as the organizer, while a browser extension acts as the playback controller, seamlessly guiding users from one resource to the next.
+
+---
+
+# MVP Objectives
+
+The MVP should allow users to:
+
+* Save links locally.
+* Organize links into collections.
+* Create ordered playlists.
+* Track playlist progress.
+* Navigate playlists using a browser extension.
+* Automatically move to the next supported video after completion.
+* Work entirely offline without requiring an account.
+
+No cloud services should be required.
+
+---
+
+# Core Features
+
+## 1. Local-First Architecture
+
+The application must be completely functional without:
+
+* Authentication
+* Backend server
+* Supabase
+* Firebase
+* Remote databases
+
+All user data should remain on the user's device.
+
+Use:
+
+* IndexedDB
+* Dexie.js
+
+as the local database.
+
+---
+
+## 2. Save Links
+
+Users can save any web URL.
+
+Automatically extract metadata whenever possible:
+
+* Title
+* Description
+* Thumbnail
+* Website favicon
+* Content type
+
+Supported content:
+
+* YouTube
+* Vimeo
+* GitHub
+* Documentation
+* Articles
+* PDFs
+* Websites
+
+---
+
+## 3. Collections
+
+Collections organize saved links.
+
+Examples:
+
+* Programming
+* AI
+* Finance
+* Design
+* Read Later
+
+Users should be able to:
+
+* Create collections
+* Rename collections
+* Delete collections
+* Move links between collections
+
+---
+
+## 4. Playlists
+
+Playlists are the primary feature of the application.
+
+Unlike collections, playlists represent an ordered sequence of content.
+
+Example:
+
+Learn React
+
+1. Introduction
+2. Components
+3. State
+4. Hooks
+5. Context API
+6. Next.js
+
+Users should be able to:
+
+* Create playlists
+* Rename playlists
+* Delete playlists
+* Add links
+* Remove links
+* Reorder items using drag and drop
+* Resume from the last viewed item
+
+---
+
+## 5. Progress Tracking
+
+Each playlist should track:
+
+* Current item
+* Completed items
+* Remaining items
+* Overall completion percentage
+
+Users should always be able to resume exactly where they stopped.
+
+---
+
+# Browser Extension
+
+The browser extension is an essential part of the product.
+
+Its job is to guide users through playlist items while they browse the web.
+
+Responsibilities:
+
+* Open playlist items
+* Navigate Previous / Next
+* Detect supported video completion
+* Display countdown before opening the next item
+* Update playback progress
+* Communicate with the local application
+
+---
+
+# Auto Next
+
+For supported video websites:
+
+When playback finishes:
+
+Display:
+
+🎉 Lesson Complete
+
+Next:
+React Hooks
+
+Opening in...
+
+5
+4
+3
+2
+1
+
+Buttons:
+
+* Open Now
+* Cancel
+
+If the user does nothing, automatically navigate to the next playlist item.
+
+Countdown duration should be configurable.
+
+---
+
+# Floating Controller
+
+While browsing, display a movable floating controller.
+
+Controls:
+
+* Previous
+* Next
+* Pause Playlist
+* Resume Playlist
+* Playlist Progress
+* Open Playlist
+* Minimize
+
+The controller should remain lightweight and unobtrusive.
+
+---
+
+# Dashboard
+
+The dashboard should display:
+
+* Continue Playlist
+* Recent Playlists
+* Collections
+* Recently Saved Links
+* Overall Progress
+
+Users should immediately see where they left off.
+
+---
+
+# Local Database
+
+Use IndexedDB with Dexie.
+
+Tables:
+
+Collections
+
+* id
+* name
+* color
+* icon
+
+Links
+
+* id
+* url
+* title
+* description
+* thumbnail
+* favicon
+* type
+* tags
+* notes
+* collectionId
+
+Playlists
+
+* id
+* name
+* description
+
+PlaylistItems
+
+* id
+* playlistId
+* linkId
+* order
+* completed
+
+Settings
+
+* autoNext
+* countdownSeconds
+* floatingController
+* darkMode
+* openLinksInCurrentTab
+
+PlaybackState
+
+* currentPlaylistId
+* currentPlaylistItemId
+* currentIndex
+* playing
+
+---
+
+# Design Principles
+
+The application should be:
+
+* Local-first
+* Offline-first
+* Fast
+* Privacy-focused
+* Minimal
+* Easy to use
+* Modern
+* Responsive
+
+The experience should feel similar to using a media player rather than a bookmark manager.
+
+---
+
+# Future Roadmap (Not Part of MVP)
+
+The architecture should be designed so future features can be added without changing the existing data model.
+
+Possible future additions:
+
+* User authentication
+* Supabase synchronization
+* Multi-device sync
+* Public playlists
+* Shared playlists
+* AI-generated summaries
+* AI-generated playlists
+* Smart recommendations
+* Browser support beyond Chrome
+* Mobile companion application
+
+These features should remain optional and should not affect the local-first nature of the application.
+
+---
+
+# Project Summary
+
+The MVP focuses on one core idea:
+
+**Turn web links into organized, sequential playlists that users can actually complete instead of forgetting in their bookmarks.**
+
+The web application manages links, collections, playlists, and progress, while the browser extension provides seamless navigation with Previous/Next controls, automatic progression for supported videos, and a floating controller.
+
+The entire system should function without requiring user accounts or cloud services, ensuring a fast, private, and offline-capable experience. The architecture should also be flexible enough to support optional cloud synchronization and collaboration features in future versions without requiring a redesign of the local data model.
